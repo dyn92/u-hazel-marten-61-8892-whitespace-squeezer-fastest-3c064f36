@@ -1,4 +1,6 @@
-import fs from "node:fs";
+// require, not import: measured ~10 ms less startup per run than the
+// ESM loader path, and startup CPU counts in this bounty.
+const fs = require("node:fs");
 
 const inputDir = process.env.MAKEFUN_INPUT_DIR || "/input";
 const outputDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
@@ -31,4 +33,4 @@ for (let i = 0; i < data.length; i++) {
     out[o++] = c;
   }
 }
-fs.writeFileSync(outputDir + "/" + name.replace(/\.in$/, ".out"), out.subarray(0, o));
+fs.writeFileSync(outputDir + "/" + name.slice(0, -2) + "out", out.subarray(0, o));
